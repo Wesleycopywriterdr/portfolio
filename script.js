@@ -19,11 +19,11 @@
   // ---------- contadores
   var contas = document.querySelectorAll('[data-conta]');
   function contar(el) {
-    var fim = +el.getAttribute('data-conta'), pre = el.getAttribute('data-prefixo') || '', t0 = null, dur = 1200;
+    var fim = +el.getAttribute('data-conta'), pre = el.getAttribute('data-prefixo') || '', suf = el.getAttribute('data-sufixo') || '', t0 = null, dur = 1200;
     function passo(t) {
       if (!t0) t0 = t;
       var k = Math.min(1, (t - t0) / dur), v = Math.round(fim * (1 - Math.pow(1 - k, 3)));
-      el.textContent = pre + v;
+      el.textContent = pre + v + suf;
       if (k < 1) requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
@@ -36,7 +36,9 @@
   }
 
   // ---------- anel das 8 etapas
-  var nomes = ['Pesquisa de público', 'Estratégia', 'Roteiro', 'Copy chief', 'Revisor anti-IA', 'Auditor', 'Minha revisão', 'Aprendizado'];
+  var nomes = doc.lang === 'en'
+    ? ['Audience research', 'Strategy', 'First draft', 'Copy chief', 'Anti-AI editor', 'Auditor', 'My review', 'Learning']
+    : ['Pesquisa de público', 'Estratégia', 'Roteiro', 'Copy chief', 'Revisor anti-IA', 'Auditor', 'Minha revisão', 'Aprendizado'];
   var N = nomes.length, R = 118, CX = 150, CY = 150;
   var gNos = document.getElementById('anel-nos'), ponto = document.getElementById('anel-ponto');
   var prog = document.getElementById('anel-progresso'), numEl = document.getElementById('anel-num'), nomeEl = document.getElementById('anel-nome');

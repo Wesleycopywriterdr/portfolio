@@ -43,6 +43,16 @@ img, svg, canvas { display: block; max-width: 100%; }
 .topo-link { font-size: 14px; text-decoration: none; color: var(--suave); border: 1px solid var(--linha); padding: 7px 14px; border-radius: 999px; transition: color .2s, border-color .2s; }
 .topo-link:hover { color: var(--destaque); border-color: var(--destaque); }
 
+.topo-lado { display: flex; align-items: center; gap: 10px; }
+.topo-idioma { font: 700 14px/1 var(--titulo); text-decoration: none; color: var(--destaque); border: 1px solid rgba(198,244,50,.45); padding: 9px 14px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.topo-idioma:hover { background: var(--destaque); color: #0b0d10; }
+.topo-link { white-space: nowrap; line-height: 1; padding-block: 9px; }
+@media (max-width: 420px) {
+  .topo { padding: 12px 14px; }
+  .topo-lado { gap: 6px; }
+  .topo-link, .topo-idioma { font-size: 13px; padding: 8px 10px; }
+}
+
 /* base */
 .caixa { width: min(1120px, 100% - 32px); margin-inline: auto; position: relative; }
 .estreita { width: min(720px, 100% - 32px); }
@@ -162,6 +172,10 @@ p + p { margin-top: 16px; }
 .numeros .numero-largo { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
 .numeros .numero-largo strong { font-size: clamp(30px, 3.6vw, 40px); }
 .numeros .numero-largo span { margin-top: 0; font-size: 17px; }
+
+.numeros.tres { grid-template-columns: repeat(3, 1fr); }
+.numeros.tres strong { white-space: nowrap; }
+@media (max-width: 680px) { .numeros.tres { grid-template-columns: 1fr; } }
 
 /* ganhos */
 .ganhos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
